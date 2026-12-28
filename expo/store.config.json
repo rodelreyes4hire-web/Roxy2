@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Roxpresso: Cafe POS",
+        "subtitle": "Menu, stock, orders and costs",
+        "description": "Run your cafe counter from your phone.\n\nRoxpresso brings your menu, your stock and your sales into one simple place, so you always know what is selling and what is running low.\n\nBuild your menu. Add items, set up a recipe for one serving, and ring them up at the till when customers order.\n\nKeep stock in check. Add each ingredient, choose how it is measured, and use it in your recipes.\n\nWatch your costs. See how much of each price goes to ingredients, so you can spot items that eat into your earnings.\n\nTake orders and get paid. Keep a list of orders waiting, charge them at the till, and record payments, including GCash with an 11-digit number.\n\nCheck your day. The Today screen and sales list show what you have charged so far, and every sale has its own receipt.\n\nNew here? Start with an example menu, stock and sales to see how it works, then clear it and start fresh with your own.",
+        "keywords": [
+          "coffee",
+          "inventory",
+          "recipe",
+          "receipt",
+          "till",
+          "sales",
+          "register",
+          "shop",
+          "GCash",
+          "ingredient",
+          "food",
+          "restaurant"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Roxpresso: Cafe POS",
+        "shortDescription": "Menu, stock, orders, sales and recipe costs for your small cafe.",
+        "fullDescription": "Roxpresso is a point of sale app for small cafes and food stalls. It helps you manage your menu, track ingredients, take orders and see your sales, all from your phone.\n\nBuild your menu\nAdd the items you sell and give each one a recipe for a single serving. Pick ingredients from your stock, so every drink or dish is tied to what it really uses.\n\nTrack your stock\nAdd ingredients, choose how each is measured, and keep an eye on what you have. Items can be removed whenever your offering changes.\n\nKnow your costs\nThe costs screen shows how much of an item's price goes to ingredients. It is an easy way to spot products that need a new price or a cheaper recipe.\n\nTake orders at the till\nKeep a list of orders waiting, review what is on each one, and charge it when the customer pays. The app records the payment method, including GCash, and checks that the mobile number has 11 digits.\n\nSee your day at a glance\nThe Today screen and the sales list show what has been charged so far. Each sale also has a receipt you can open later.\n\nTry it with an example\nA ready-made sample menu, stock and sales let you explore every screen first. When you are ready, remove the sample data and start fresh with your own menu.\n\nIf you run a coffee counter, a bakery table or a small food business, this app gives you a clear, simple way to stay on top of the daily work."
+      }
+    }
+  }
+}

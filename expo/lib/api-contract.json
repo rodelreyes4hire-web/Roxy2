@@ -1,0 +1,967 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "clearExamples",
+      "method": "DELETE",
+      "path": "/api/public/cafe/examples",
+      "file": "src/routes/api/public/cafe.examples.ts",
+      "summary": "Removes the example menu, stock and orders so the cafe can enter its own.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cleared": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cleared"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createSale",
+      "method": "POST",
+      "path": "/api/public/cafe/sales",
+      "file": "src/routes/api/public/cafe.sales.ts",
+      "summary": "Records a counter sale at the menu's current prices and takes its ingredients off the stock.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lines": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                }
+              },
+              "required": [
+                "itemId",
+                "qty"
+              ]
+            }
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "Cash",
+              "GCash",
+              "Card"
+            ]
+          }
+        },
+        "required": [
+          "lines",
+          "payment"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "qty": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "itemId",
+                "name",
+                "qty",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "Cash",
+              "GCash",
+              "Card"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "counter",
+              "online"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "preparing",
+              "ready",
+              "done",
+              "declined",
+              "voided",
+              "cancelled"
+            ]
+          },
+          "customer": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "at",
+          "lines",
+          "total",
+          "payment",
+          "source",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteIngredient",
+      "method": "DELETE",
+      "path": "/api/public/cafe/ingredients/$id",
+      "file": "src/routes/api/public/cafe.ingredients.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMenuItem",
+      "method": "DELETE",
+      "path": "/api/public/cafe/items/$id",
+      "file": "src/routes/api/public/cafe.items.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getCafe",
+      "method": "GET",
+      "path": "/api/public/cafe",
+      "file": "src/routes/api/public/cafe.ts",
+      "summary": "Everything the staff app shows: settings, stock, menu with recipes, and the last 15 days of orders.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "object",
+            "properties": {
+              "cafeName": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "shopOpen": {
+                "type": "boolean"
+              },
+              "gcashNumber": {
+                "type": "string"
+              },
+              "gcashName": {
+                "type": "string"
+              },
+              "targetFoodCost": {
+                "type": "number"
+              },
+              "examples": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "cafeName",
+              "currency",
+              "shopOpen",
+              "targetFoodCost",
+              "examples"
+            ],
+            "additionalProperties": false
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "g",
+                    "ml",
+                    "pc"
+                  ]
+                },
+                "packSize": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "packCost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "stock": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "lowAt": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "unit",
+                "packSize",
+                "packCost",
+                "stock",
+                "lowAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "image": {
+                  "type": "string",
+                  "maxLength": 1500000
+                },
+                "recipe": {
+                  "maxItems": 40,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ingredientId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "qty": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "ingredientId",
+                      "qty"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "online": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "category",
+                "price",
+                "recipe",
+                "online"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sales": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "itemId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "qty": {
+                        "type": "number"
+                      },
+                      "price": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "itemId",
+                      "name",
+                      "qty",
+                      "price"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "total": {
+                  "type": "number"
+                },
+                "payment": {
+                  "type": "string",
+                  "enum": [
+                    "Cash",
+                    "GCash",
+                    "Card"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "counter",
+                    "online"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "preparing",
+                    "ready",
+                    "done",
+                    "declined",
+                    "voided",
+                    "cancelled"
+                  ]
+                },
+                "customer": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "number",
+                "at",
+                "lines",
+                "total",
+                "payment",
+                "source",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "settings",
+          "ingredients",
+          "items",
+          "sales"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveIngredient",
+      "method": "PUT",
+      "path": "/api/public/cafe/ingredients",
+      "file": "src/routes/api/public/cafe.ingredients.ts",
+      "summary": "Adds an ingredient or replaces it, stock on hand included.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "ml",
+              "pc"
+            ]
+          },
+          "packSize": {
+            "type": "number",
+            "minimum": 0
+          },
+          "packCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lowAt": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "packSize",
+          "packCost",
+          "stock",
+          "lowAt"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "ml",
+              "pc"
+            ]
+          },
+          "packSize": {
+            "type": "number",
+            "minimum": 0
+          },
+          "packCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lowAt": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "packSize",
+          "packCost",
+          "stock",
+          "lowAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveMenuItem",
+      "method": "PUT",
+      "path": "/api/public/cafe/items",
+      "file": "src/routes/api/public/cafe.items.ts",
+      "summary": "Adds a menu item or replaces it, recipe included.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 1500000
+          },
+          "recipe": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ingredientId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "qty": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ingredientId",
+                "qty"
+              ]
+            }
+          },
+          "online": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "price",
+          "recipe",
+          "online"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 1500000
+          },
+          "recipe": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ingredientId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "qty": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "ingredientId",
+                "qty"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "online": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "price",
+          "recipe",
+          "online"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setOrderStatus",
+      "method": "PATCH",
+      "path": "/api/public/cafe/orders/$id",
+      "file": "src/routes/api/public/cafe.orders.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "preparing",
+              "ready",
+              "done",
+              "declined",
+              "voided",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "qty": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "itemId",
+                "name",
+                "qty",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "Cash",
+              "GCash",
+              "Card"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "counter",
+              "online"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "preparing",
+              "ready",
+              "done",
+              "declined",
+              "voided",
+              "cancelled"
+            ]
+          },
+          "customer": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "at",
+          "lines",
+          "total",
+          "payment",
+          "source",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateCafeSettings",
+      "method": "PATCH",
+      "path": "/api/public/cafe",
+      "file": "src/routes/api/public/cafe.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "shopOpen": {
+            "type": "boolean"
+          },
+          "targetFoodCost": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 0.95
+          },
+          "gcashNumber": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{10,13}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gcashName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cafeName": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "shopOpen": {
+            "type": "boolean"
+          },
+          "gcashNumber": {
+            "type": "string"
+          },
+          "gcashName": {
+            "type": "string"
+          },
+          "targetFoodCost": {
+            "type": "number"
+          },
+          "examples": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cafeName",
+          "currency",
+          "shopOpen",
+          "targetFoodCost",
+          "examples"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/auth/setup.ts": "sha256:8c1ecff62a37f38631cc2e2a6e571e2d106c6408a867cb5b00f0759ae98fe3de",
+    "src/lib/api-auth.server.ts": "sha256:733109181717229a549519e9a16c93bf6f7dccbfcfef0baf8fffcd182ead50bb",
+    "src/lib/api-route.ts": "sha256:f9ab494dbc5d1688b346c8943a0ab4e673b562bdcd2f7e1dada47ba5dbd0d7c2",
+    "src/lib/api-schemas/cafe.ts": "sha256:9921879e885278ca37f3d68f44e6a18271efd9c7b456a6614eacea238a79d9ca",
+    "src/lib/delivery.ts": "sha256:a76d8113673c69a0dacf0dd31225f2137e33487ab9f56959856ce0075df3aab7",
+    "src/lib/lovable-auth-api.server.ts": "sha256:63f7c65ce4e8caa42fb18d7154666c6f41ed0faa2c3fb9707cec659946a79c5a",
+    "src/lib/shop.ts": "sha256:aec671567f6a9c2cde9e655c3294b45288c48cfa35c78f8be70d114dbc097697",
+    "src/routes/api/public/cafe.examples.ts": "sha256:48b8a79b71f3ae196645cf6ebc0008132db19e82d8eb3316c911423bce76e8de",
+    "src/routes/api/public/cafe.ingredients.$id.ts": "sha256:e237ccee7cf3a5c0f269ff90175258e15fea04096506460e936608806d564b6a",
+    "src/routes/api/public/cafe.ingredients.ts": "sha256:f3813813c08bed7720b5a800a4e30c1cf51f5032872a95cc8ab1f1b53df342c7",
+    "src/routes/api/public/cafe.items.$id.ts": "sha256:80eafd4eb1a3dfabefef944f84fa692587ecab2b7999d28c2e6c5c2b30749da2",
+    "src/routes/api/public/cafe.items.ts": "sha256:487b47489f94f73dc26a57daac310db5ff22e7c69b5cc4e0e4487f108f2902ee",
+    "src/routes/api/public/cafe.orders.$id.ts": "sha256:3d6ae34184b35024ab550a57448192bb904e1f98c1f5c19708e592e8f9717928",
+    "src/routes/api/public/cafe.sales.ts": "sha256:0558886355ba6f418b7a5e1524d3734f5b72c8f465b4071bd7ccf6912e7f894d",
+    "src/routes/api/public/cafe.ts": "sha256:73f3bc48ccda14c2d1ac391f92afa847e49249bce15b55f6976ff554f81aa923",
+    "src/routes/api/public/version.ts": "sha256:9e6b533b0f177cd0b45672d980691207ab4373b074d49f6cd377fa90dff88f9f"
+  }
+}

@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened security primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Bootstrapped store owner verified by Google email
+    function isOwnerAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'rodel1996reyes@gmail.com';
+    }
+
+    function isValidAdminAccount(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'lastLoginAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'lastLoginAt'])
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && data.uid == uid
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.email == request.auth.token.email
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.role == 'admin'
+        && data.createdAt is timestamp
+        && data.lastLoginAt is timestamp;
+    }
+
+    // Admin login records: strictly isolated to the verified store owner
+    match /admins/{uid} {
+      allow get: if isOwnerAdmin() && isValidId(uid) && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create: if isOwnerAdmin()
+        && isValidId(uid)
+        && request.auth.uid == uid
+        && isValidAdminAccount(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().lastLoginAt == request.time;
+
+      allow update: if isOwnerAdmin()
+        && isValidId(uid)
+        && request.auth.uid == uid
+        && isValidAdminAccount(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastLoginAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'lastLoginAt']);
+
+      allow delete: if false;
+    }
+  }
+}

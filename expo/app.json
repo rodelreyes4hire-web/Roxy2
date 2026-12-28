@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Roxpresso",
+    "slug": "p3c9048e419bb4eb3923a1f39c6542182",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p3c9048e419bb4eb3923a1f39c6542182",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.p3c9048e419bb4eb3923a1f39c6542182"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.p3c9048e419bb4eb3923a1f39c6542182"
+    }
+  }
+}
